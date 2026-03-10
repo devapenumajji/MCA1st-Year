@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Farewell 2026 — MCA 1st Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Pacifico&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --ink: #060410;
+  --purple: #6B21C8;
+  --pink: #EC4899;
+  --rose: #FB7185;
+  --amber: #F59E0B;
+  --gold: #FBBF24;
+  --cyan: #22D3EE;
+  --white: #F9F5FF;
+  --muted: rgba(249,245,255,0.5);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hidden; min-height: 100vh; color: var(--white); }
+#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.float-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.fh { position: absolute; bottom: -50px; font-size: var(--s, 18px); animation: floatHeart var(--dur, 8s) var(--delay, 0s) ease-in infinite; opacity: 0; }
+@keyframes floatHeart {
+  0% { transform: translateX(0) rotate(0deg) scale(0.5); opacity: 0; bottom: -30px; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.3; }
+  100% { transform: translateX(var(--drift, 40px)) rotate(var(--rot, 30deg)) scale(1.1); opacity: 0; bottom: 110vh; }
+}
+#confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.cp { position: absolute; top: -10px; animation: cpFall var(--dur) var(--delay) linear infinite; border-radius: var(--br, 2px); opacity: 0.55; }
+@keyframes cpFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(110vh) rotate(var(--rot,720deg)) translateX(var(--drift,60px)); opacity: 0; }
+}
+.scroll-wrap { position: relative; z-index: 2; max-width: 430px; margin: 0 auto; padding: 0 0 60px; }
+
+/* OPENER */
+.opener {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px 24px;
+  position: relative; overflow: hidden;
+}
+.og { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.og1 { width: 320px; height: 320px; background: radial-gradient(circle, rgba(107,33,200,0.55), transparent 70%); top: 8%; left: 50%; transform: translateX(-50%); animation: gp1 4s ease-in-out infinite; }
+.og2 { width: 240px; height: 240px; background: radial-gradient(circle, rgba(236,72,153,0.4), transparent 70%); bottom: 12%; right: -8%; animation: gp2 5s 1s ease-in-out infinite; }
+.og3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%); bottom: 18%; left: -6%; animation: gp2 6s 2s ease-in-out infinite; }
+@keyframes gp1 { 0%,100%{transform:translateX(-50%) scale(1);opacity:.7} 50%{transform:translateX(-50%) scale(1.3);opacity:1} }
+@keyframes gp2 { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.4);opacity:1} }
+
+.mca-badge {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 22px; margin-bottom: 28px; border-radius: 40px;
+  background: linear-gradient(135deg, rgba(107,33,200,0.4), rgba(236,72,153,0.3));
+  border: 1.5px solid rgba(251,191,36,0.5);
+  box-shadow: 0 0 28px rgba(251,191,36,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: badgePop .9s cubic-bezier(.34,1.56,.64,1) .3s both;
+  z-index: 1;
+}
+.mca-badge::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 42px;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan), var(--gold));
+  background-size: 300%; z-index: -1; animation: bspin 3s linear infinite; opacity: .65;
+}
+@keyframes bspin { to { background-position: 300% center; } }
+@keyframes badgePop { from{opacity:0;transform:scale(.4) rotate(-12deg)} to{opacity:1;transform:scale(1) rotate(0)} }
+.mca-badge-text { font-family:'Cinzel',serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); text-shadow:0 0 12px rgba(251,191,36,.8); }
+.ms { font-size:14px; display:inline-block; animation:msspin 3s linear infinite; }
+@keyframes msspin { to{transform:rotate(360deg)} }
+
+.opener-title {
+  font-family: 'Cinzel', serif; font-size: clamp(50px,15vw,76px); font-weight: 900; line-height: 1;
+  background: linear-gradient(135deg, #FBBF24 0%, #F472B6 40%, #A78BFA 70%, #22D3EE 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 32px rgba(251,191,36,.45));
+  animation: titleRev 1.2s cubic-bezier(.22,1,.36,1) .6s both;
+}
+@keyframes titleRev { from{opacity:0;transform:translateY(50px) scale(.8);filter:blur(20px)} to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 32px rgba(251,191,36,.45))} }
+.opener-year { font-family:'Cinzel',serif; font-size:clamp(22px,7vw,34px); font-weight:400; color:rgba(249,245,255,.35); letter-spacing:9px; margin-top:6px; animation:fadeUp 1s .9s both; }
+.opener-line { width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto; animation:lgrow 1s 1.1s both; }
+@keyframes lgrow { from{width:0;opacity:0} to{width:80px;opacity:1} }
+.opener-subtitle { font-family:'Pacifico',cursive; font-size:clamp(16px,5.5vw,21px); color:var(--rose); text-shadow:0 0 20px rgba(251,113,133,.5); animation:fadeUp 1s 1.2s both; min-height:30px; }
+.scroll-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; animation:fadeIn 1s 2s both; }
+.scroll-hint span { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.sarrow { width:20px; height:20px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg); animation:sarrowB 1.5s ease-in-out infinite; }
+@keyframes sarrowB { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+
+/* SECTION */
+.section { padding: 20px 16px; }
+.eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.eyebrow-line { height:1.5px; flex:1; background:linear-gradient(90deg,transparent,rgba(251,191,36,.35)); }
+.eyebrow-text { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+
+/* MEMORY CARDS */
+.mc {
+  position: relative; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(61,26,120,0.5) 0%, rgba(8,6,18,0.92) 100%);
+  border: 1px solid rgba(107,33,200,0.38);
+  padding: 22px 20px; margin-bottom: 14px; overflow: hidden;
+  transform: translateX(-45px); opacity: 0;
+  transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .75s ease;
+}
+.mc.ev { transform: translateX(45px); }
+.mc.vis { transform: translateX(0); opacity: 1; }
+.mc::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--gold),var(--pink)); border-radius:4px 0 0 4px; }
+.mc::after { content:''; position:absolute; top:-30px; right:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle,rgba(107,33,200,.14),transparent 70%); pointer-events:none; }
+.mc-emoji { font-size:28px; margin-bottom:9px; display:block; }
+.mc-title { font-family:'Cinzel',serif; font-size:clamp(12px,3.8vw,15px); font-weight:600; color:var(--gold); letter-spacing:.8px; margin-bottom:8px; }
+.mc-body { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); line-height:1.88; color:rgba(249,245,255,.9); }
+.mc-body b { color:var(--rose); font-style:italic; font-weight:600; }
+.mc-body u { text-decoration-color:var(--cyan); text-underline-offset:4px; color:var(--cyan); text-decoration-style:wavy; }
+
+/* INVITE WRAP */
+.invite-wrap {
+  padding: 0 12px 30px;
+  transform: translateY(55px); opacity: 0;
+  transition: transform 1s cubic-bezier(.22,1,.36,1), opacity 1s ease;
+}
+.invite-wrap.vis { transform: translateY(0); opacity: 1; }
+.invite-card {
+  position: relative; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(160deg, #120730 0%, #0A0420 60%, #160830 100%);
+  box-shadow: 0 0 0 1px rgba(251,191,36,.22), 0 0 70px rgba(107,33,200,.3), 0 30px 90px rgba(0,0,0,.65);
+}
+.cbt { height:3px; background:linear-gradient(90deg,var(--purple),var(--purple),var(--pink),var(--amber),var(--cyan),var(--purple)); background-size:400%; animation:cbflow 4s linear infinite; }
+@keyframes cbflow { to{background-position:400% center} }
+.ci { padding:28px 22px 32px; }
+.carb { position:absolute; border-radius:50%; pointer-events:none; filter:blur(55px); }
+.orb1 { width:190px; height:190px; top:-40px; right:-40px; background:rgba(107,33,200,.25); animation:of1 6s ease-in-out infinite; }
+.orb2 { width:150px; height:150px; bottom:-30px; left:-30px; background:rgba(236,72,153,.2); animation:of1 8s 2s ease-in-out infinite; }
+.orb3 { width:110px; height:110px; top:45%; left:45%; background:rgba(34,211,238,.12); animation:of1 7s 4s ease-in-out infinite; }
+@keyframes of1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(10px,-15px) scale(1.1)} 66%{transform:translate(-8px,10px) scale(.9)} }
+
+.ch { text-align:center; margin-bottom:22px; position:relative; }
+.cfb { display:inline-flex; align-items:center; gap:6px; background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.32); border-radius:30px; padding:5px 14px; margin-bottom:13px; }
+.cfb span { font-size:9px; font-weight:700; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+.cts { font-family:'Crimson Pro',serif; font-size:clamp(13px,3.8vw,16px); color:var(--muted); font-style:italic; margin-bottom:5px; }
+.ctb {
+  font-family:'Cinzel',serif; font-size:clamp(27px,8.5vw,36px); font-weight:700;
+  background:linear-gradient(135deg,#FBBF24,#F9A8D4,#A78BFA);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 16px rgba(251,191,36,.3)); line-height:1.15;
+}
+.ctag { font-family:'Pacifico',cursive; font-size:clamp(14px,4.5vw,17px); color:var(--rose); margin-top:8px; text-shadow:0 0 15px rgba(251,113,133,.5); }
+.gdiv { display:flex; align-items:center; gap:6px; margin:20px 0; }
+.gl { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(251,191,36,.28),transparent); }
+.gm { width:6px; height:6px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 8px var(--gold); flex-shrink:0; }
+.gmb { width:10px; height:10px; }
+.mblock { background:linear-gradient(135deg,rgba(236,72,153,.08),rgba(167,139,250,.05)); border:1px solid rgba(236,72,153,.2); border-radius:16px; padding:18px 16px; margin:16px 0; position:relative; overflow:hidden; }
+.mblock::after { content:'❝'; font-family:'Cinzel',serif; font-size:80px; color:rgba(236,72,153,.06); position:absolute; top:-5px; left:5px; line-height:1; pointer-events:none; }
+.mblock p { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); font-style:italic; line-height:1.9; color:rgba(249,245,255,.9); position:relative; z-index:1; }
+.mblock p b { color:var(--cyan); font-style:normal; font-weight:600; }
+.mblock p .ht { color:var(--gold); font-style:normal; font-weight:700; }
+.ds { background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(251,191,36,.03)); border:1px solid rgba(251,191,36,.2); border-radius:20px; padding:22px 16px; text-align:center; position:relative; overflow:hidden; margin:0 0 16px; }
+.ds::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.1),transparent 60%); pointer-events:none; }
+.dlabel { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(251,191,36,.45); margin-bottom:6px; }
+.dbig { font-family:'Cinzel',serif; font-size:clamp(64px,20vw,92px); font-weight:900; line-height:.9; background:linear-gradient(180deg,#FBBF24 0%,#D97706 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 4px 22px rgba(251,191,36,.45)); animation:dglow 3s ease-in-out infinite; }
+@keyframes dglow { 0%,100%{filter:drop-shadow(0 4px 22px rgba(251,191,36,.4))} 50%{filter:drop-shadow(0 4px 45px rgba(251,191,36,.85))} }
+.dmy { font-family:'Cinzel',serif; font-size:clamp(16px,5vw,22px); color:var(--gold); letter-spacing:4px; margin-top:4px; }
+.dday { font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+.dcb { display:inline-block; margin-top:12px; background:rgba(236,72,153,.15); border:1px solid rgba(236,72,153,.3); border-radius:20px; padding:4px 14px; font-size:11px; color:var(--rose); font-weight:600; letter-spacing:1px; }
+.ips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+.ip { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px 12px; text-align:center; transition:border-color .3s,background .3s; }
+.ip:hover { border-color:rgba(251,191,36,.3); background:rgba(251,191,36,.05); }
+.pi { font-size:22px; margin-bottom:5px; }
+.pl { font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,.28); margin-bottom:3px; }
+.pv { font-family:'Crimson Pro',serif; font-size:clamp(13px,4vw,16px); color:var(--white); font-weight:600; line-height:1.3; }
+.os { text-align:center; margin:20px 0 8px; padding:16px; background:rgba(107,33,200,.1); border:1px solid rgba(107,33,200,.25); border-radius:16px; }
+.ol { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.on { font-family:'Cinzel',serif; font-size:clamp(18px,6vw,24px); font-weight:700; background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 15px rgba(34,211,238,.4)); }
+.od { font-size:11px; color:var(--muted); margin-top:3px; letter-spacing:1px; }
+.cbot { border-top:1px solid rgba(255,255,255,.05); padding-top:20px; margin-top:20px; text-align:center; }
+.cbot p { font-family:'Pacifico',cursive; font-size:clamp(14px,4.5vw,17px); color:var(--rose); line-height:1.7; }
+.cbots { font-size:11px; color:var(--muted); margin-top:10px; letter-spacing:1px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background:var(--ink); }
+::-webkit-scrollbar-thumb { background:var(--purple); border-radius:2px; }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="float-hearts" id="hearts"></div>
+<div id="confettiLayer"></div>
+
+<div class="scroll-wrap">
+
+  <!-- OPENER -->
+  <section class="opener">
+    <div class="og og1"></div>
+    <div class="og og2"></div>
+    <div class="og og3"></div>
+    <div class="mca-badge">
+      <span class="ms">✦</span>
+      <span class="mca-badge-text">MCA 1st Year Presents</span>
+      <span class="ms">✦</span>
+    </div>
+    <h1 class="opener-title">FAREWELL</h1>
+    <div class="opener-year">2 0 2 6</div>
+    <div class="opener-line"></div>
+    <p class="opener-subtitle" id="typedText">Mee Kosam Mana Chivari Korika...</p>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="sarrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SENIORS -->
+  <section class="section">
+    <div class="eyebrow">
+      <div class="eyebrow-text">💛 Mana  Seniors Gurinchi</div>
+      <div class="eyebrow-line"></div>
+    </div>
+
+    <div class="mc">
+      <span class="mc-emoji">🎉</span>
+      <div class="mc-title">Meeru Chesina Farewell — Maaku Life Long Gurthupettukuntam!</div>
+      <p class="mc-body">
+        Last year, <b>meeru ma kosam organize chesina aa farewell</b> — adi maaku oka peddha surprise laantidhi. 
+        Aa rojuni Memu <u>eppudu marchipolemu</u>. Mee planning, mee energy, mee love — anni kalisi 
+        oka <b>magical Day Ni</b> ichharu 🥺
+      </p>
+    </div>
+
+    <div class="mc ev">
+      <span class="mc-emoji">🤝</span>
+      <div class="mc-title">Meeru Maaku Seniors Kaadhu — Well Wisher Friends!</div>
+      <p class="mc-body">
+        Mee tho unna prathi roju <b>oka kotta vishayam nerchukunnamu</b>. Doubts vachhinappudu 
+        <u>meeru always ready ga undevaaru</u>. Exams ki bhayapadutunnappudu — 
+        <b>"Ayyo easy ra, nenu help chestaa"</b> ani cheppinappudu chaalaa dhairyam vachhedhi. 
+        Meeru okka batch kaadhu — <b>okka family!</b> 💙<b><br>Ani Antam Anukuntunnra Eppudu Bro College Ki ochharu Miru 😄</b><br>Nijanga Cheppalante Miru Enthamandho Kuda Maku Teleedu
+      </p>
+    </div>
+
+    <div class="mc">
+      <span class="mc-emoji">😄</span>
+      <div class="mc-title">Mee Navvulu, Mee Jokes !</div>
+      <p class="mc-body">
+
+Appudappudu campus lo kanipiste mem doubt padevallam — 
+“Guest lecturer aa? lekapothe celebrity visit aa?” ani! 😂
+
+Ippudu farewell lo malli chustam maaku oka doubt — 
+“Meeru asalu college life enjoy chesara… 
+leka attendance sheet ki suspense create chesara?” 😜
+
+Simple ga cheppali ante… 
+<b>college ki regular ga raakapoyina, 
+meru andariki gurthunde batch mate meeru!</b> 🌟
+ndhuku Ante MCA Batch Starting Batch mere kabatti college ki.😜
+</p>
+    </div>
+
+   <div class="mc ev">
+  <span class="mc-emoji">💫</span>
+  <div class="mc-title">Mee Chapter Close Avuthundi… Memories Matram Forever!</div>
+  <p class="mc-body">
+    Nijanga cheppali ante… college life lo chala moments 
+    <b>automatic ga mee gurthulu tho connect ayipoyayi.</b>
+
+    Mee style, mee smile, mee random appearances — 
+    avi anni campus ki oka <u>special vibe</u> ichayi.
+
+    Ippudu meeru next journey start chestunnaru… 
+    maaku konchem <b>proud feeling</b>, konchem <b>miss avuthunnam ane feeling</b> rendu kalisi vastunnayi.
+
+    Life lo ekkadiki vellina okati matram marchipokandi — 
+    <b>mee kosam eppudu cheer chese batch ikkade undi!</b> 🌟
+  </p>
+</div>
+  </section>
+
+  <!-- INVITATION CARD -->
+  <div class="invite-wrap" id="invWrap">
+    <div class="invite-card">
+      <div class="cbt"></div>
+      <div class="carb orb1"></div>
+      <div class="carb orb2"></div>
+      <div class="carb orb3"></div>
+      <div class="ci">
+
+        <div class="ch">
+          <div class="cfb"><span>⭐ Official Invitation ⭐</span></div>
+          <div class="cts">Aa Sad Feeling Ni E Ferwel Party Tho fill cheddam...</div>
+          <div class="ctb">Mana Farewell<br>Celebration</div>
+          <div class="ctag">Aagani Memories, Again Fun! 🌸</div>
+        </div>
+
+        <div class="gdiv">
+          <div class="gl"></div>
+          <div class="gm"></div>
+          <div class="gm gmb"></div>
+          <div class="gm"></div>
+          <div class="gl"></div>
+        </div>
+
+        <div class="mblock">
+         <p>
+  "Mee tho full <b>one year</b> spend cheyyaledu… kani meeru create chesina 
+  <span class="ht">memories matram lifetime package</span> laa maatho untayi! 😄  
+
+  Mee graduation ni celebrate cheyyadaaniki, mariyu 
+  <b>mee tho oka chivari fun moment share</b> cheyyadaaniki — 
+  <span class="ht">MCA 1st Year</span> nundi meeku heartfully invitation!  
+
+  So please raandi… navvukundam, photos teesukundam, 
+  inka konni <b>last-minute memories create cheddam!</b> 🎊
+</p>
+        </div>
+
+        <div class="ds">
+          <div class="dlabel">✦ Save This Date ✦</div>
+          <div class="dbig">20</div>
+          <div class="dmy">MARCH · 2026</div>
+          <div class="dday">Thursday Morning</div>
+          <div class="dcb" id="cdbadge">Loading...</div>
+        </div>
+
+        <div class="ips">
+          <div class="ip"><div class="pi">🎓</div><div class="pl">Occasion</div><div class="pv">Farewell<br>Party</div></div>
+          <div class="ip"><div class="pi">⏰</div><div class="pl">Samayam</div><div class="pv">Morning<br>10:00 AM+</div></div>
+          <div class="ip"><div class="pi">👑</div><div class="pl">Guests of Honour</div><div class="pv">MCA 2nd Year<br>Seniors</div></div>
+          <div class="ip"><div class="pi">🎊</div><div class="pl">Vibes</div><div class="pv">Fun, Music,<br>Memories!</div></div>
+        </div>
+
+        <div class="gdiv">
+          <div class="gl"></div>
+          <div class="gm" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
+          <div class="gl"></div>
+        </div>
+
+        <div class="os">
+          <div class="ol">Organize Chestunnaaru</div>
+          <div class="on">✦ MCA 1st Year ✦</div>
+          <div class="od">Department of Computer Applications · Batch 2025–2027</div>
+        </div>
+
+        <div class="cbot">
+          <p>Mee navvulu, mee jaokes, mee stories —<br>anni maatho share Cheskondi! 💛</p>
+          <div class="cbots">With Love · MCA 1st Year Family 🌸</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:16px 0 10px;animation:fadeIn 1s .5s both;opacity:0">
+    <div style="display:flex;justify-content:center;gap:16px;font-size:26px;margin-bottom:14px">
+      <span style="animation:flt 2s ease-in-out infinite">🥂</span>
+      <span style="animation:flt 2s .3s ease-in-out infinite">🌟</span>
+      <span style="animation:flt 2s .6s ease-in-out infinite">🎓</span>
+      <span style="animation:flt 2s .9s ease-in-out infinite">💛</span>
+      <span style="animation:flt 2s 1.2s ease-in-out infinite">🌸</span>
+    </div>
+    <p style="font-family:'Pacifico',cursive;font-size:12px;color:rgba(249,245,255,.22)">Made with 💜 · MCA 1st Year · 2026</p>
+  </div>
+  <style>@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}</style>
+</div>
+
+<script>
+/* CANVAS PARTICLES */
+const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');
+let W,H,parts=[];
+function rsz(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+const pal=['rgba(251,191,36,','rgba(236,72,153,','rgba(34,211,238,','rgba(167,139,250,','rgba(251,113,133,'];
+class P{
+  constructor(){this.res();}
+  res(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.8+.3;this.vx=(Math.random()-.5)*.3;this.vy=-(Math.random()*.4+.1);this.maxL=Math.random()*200+100;this.age=0;this.col=pal[Math.floor(Math.random()*pal.length)];}
+  upd(){this.x+=this.vx;this.y+=this.vy;this.age++;if(this.age>this.maxL||this.y<-10)this.res();}
+  drw(){const a=Math.sin((this.age/this.maxL)*Math.PI)*.7;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.col+a+')';ctx.fill();}
+}
+for(let i=0;i<130;i++)parts.push(new P());
+function drwConn(){for(let i=0;i<parts.length;i++){for(let j=i+1;j<parts.length;j++){const dx=parts[i].x-parts[j].x,dy=parts[i].y-parts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<85){ctx.beginPath();ctx.moveTo(parts[i].x,parts[i].y);ctx.lineTo(parts[j].x,parts[j].y);ctx.strokeStyle=`rgba(107,33,200,${(1-d/85)*.07})`;ctx.lineWidth=.5;ctx.stroke();}}}}
+function anim(){
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H));
+  g.addColorStop(0,'rgba(12,5,22,1)');g.addColorStop(1,'rgba(4,2,10,1)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  drwConn();parts.forEach(p=>{p.upd();p.drw();});
+  requestAnimationFrame(anim);
+}
+anim();
+
+/* FLOATING HEARTS */
+const hc=document.getElementById('hearts');
+const hch=['💛','🌸','⭐','✨','💜','🎊','💫','🌟','🎓','💙'];
+for(let i=0;i<20;i++){const h=document.createElement('div');h.className='fh';h.textContent=hch[Math.floor(Math.random()*hch.length)];const sz=Math.random()*14+11;h.style.cssText=`--s:${sz}px;--dur:${Math.random()*10+8}s;--delay:${Math.random()*14}s;--drift:${(Math.random()-.5)*130}px;--rot:${(Math.random()-.5)*60}deg;left:${Math.random()*100}%`;hc.appendChild(h);}
+
+/* CONFETTI */
+const cl=document.getElementById('confettiLayer');
+const cc=['#FBBF24','#EC4899','#22D3EE','#A78BFA','#FB7185','#34D399','#F472B6'];
+for(let i=0;i<35;i++){const c=document.createElement('div');c.className='cp';const isC=Math.random()>.5;c.style.cssText=`left:${Math.random()*100}%;background:${cc[Math.floor(Math.random()*cc.length)]};--dur:${Math.random()*8+6}s;--delay:${Math.random()*12}s;--rot:${Math.random()*720}deg;--drift:${(Math.random()-.5)*160}px;--br:${isC?'50%':'2px'};width:${Math.random()*6+4}px;height:${Math.random()*6+4}px`;cl.appendChild(c);}
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.mc,.invite-wrap').forEach(el=>obs.observe(el));
+
+/* COUNTDOWN */
+function upCd(){
+  const t=new Date('2026-03-20T16:00:00'),now=new Date(),diff=t-now;
+  const b=document.getElementById('cdbadge');
+  if(diff<=0){b.textContent='🎉 Ippudu Ee Roju!';b.style.background='rgba(34,211,238,.2)';b.style.borderColor='rgba(34,211,238,.4)';b.style.color='#22D3EE';return;}
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  b.textContent=d>0?`⏳ ${d}d ${h}h ${m}m migilindi`:`⏳ ${h}h ${m}m ${s}s migilindi!`;
+}
+upCd();setInterval(upCd,1000);
+
+/* TYPEWRITER */
+const phrases=['Mee Kosam Mana Chivari Veda...','Meeru Maaku Family Laantivaallu!','Aa Memories Marchipoleemu!','MCA 1st Year Meeru Miss Avutaamu! 💛'];
+let pi=0,ci=0,del=false;
+const tel=document.getElementById('typedText');
+function type(){
+  const cur=phrases[pi];
+  if(!del){tel.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,2400);return;}}
+  else{tel.textContent=cur.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+  setTimeout(type,del?38:72);
+}
+setTimeout(type,1800);
+</script>
+</body>
+</html>
