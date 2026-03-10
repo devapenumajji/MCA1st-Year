@@ -322,7 +322,30 @@ ndhuku Ante MCA Batch Starting Batch mere kabatti college ki.😜
           <div class="dday">Sunday Morning</div>
           <div class="dcb" id="cdbadge">Loading...</div>
         </div>
+<script>
+const targetDate = new Date("March 29, 2026 00:00:00").getTime();
 
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate - now;
+
+  if (distance < 0) {
+    document.getElementById("cdbadge").innerHTML = "The Day Has Arrived 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("cdbadge").innerHTML =
+    days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
         <div class="ips">
           <div class="ip"><div class="pi">🎓</div><div class="pl">Occasion</div><div class="pv">Farewell<br>Party</div></div>
           <div class="ip"><div class="pi">⏰</div><div class="pl">Samayam</div><div class="pv">Morning<br>10:00 AM+</div></div>
