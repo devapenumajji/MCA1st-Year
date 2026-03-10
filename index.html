@@ -182,6 +182,12 @@ body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hi
 ::-webkit-scrollbar { width:3px; }
 ::-webkit-scrollbar-track { background:var(--ink); }
 ::-webkit-scrollbar-thumb { background:var(--purple); border-radius:2px; }
+.dcb{
+font-size:18px;
+font-weight:600;
+color:#ff4d6d;
+margin-top:6px;
+}
 </style>
 </head>
 <body>
@@ -315,36 +321,42 @@ ndhuku Ante MCA Batch Starting Batch mere kabatti college ki.😜
 </p>
         </div>
 
-        <div class="ds">
-          <div class="dlabel">✦ Save This Date ✦</div>
-          <div class="dbig">29</div>
-          <div class="dmy">MARCH · 2026</div>
-          <div class="dday">Sunday Morning</div>
-          <div class="dcb" id="cdbadge">Loading...</div>
-        </div>
+       <div class="ds">
+  <div class="dlabel">✦ Save This Date ✦</div>
+  <div class="dbig">29</div>
+  <div class="dmy">MARCH · 2026</div>
+  <div class="dday">Sunday Morning</div>
+  <div class="dcb" id="cdbadge">Loading...</div>
+</div>
+
 <script>
-const targetDate = new Date("March 29, 2026 00:00:00").getTime();
+
+// Target date (29 March 2026, 9:00 AM IST example)
+const targetDate = new Date("2026-03-29T09:00:00+05:30").getTime();
 
 function updateCountdown() {
+
   const now = new Date().getTime();
   const distance = targetDate - now;
 
-  if (distance < 0) {
+  if (distance <= 0) {
     document.getElementById("cdbadge").innerHTML = "The Day Has Arrived 🎉";
     return;
   }
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
 
   document.getElementById("cdbadge").innerHTML =
-    days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+    days + " Days " + hours + " Hrs " + minutes + " Min " + seconds + " Sec";
+
 }
 
 setInterval(updateCountdown, 1000);
 updateCountdown();
+
 </script>
         <div class="ips">
           <div class="ip"><div class="pi">🎓</div><div class="pl">Occasion</div><div class="pv">Farewell<br>Party</div></div>
@@ -426,14 +438,7 @@ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersect
 document.querySelectorAll('.mc,.invite-wrap').forEach(el=>obs.observe(el));
 
 /* COUNTDOWN */
-function upCd(){
-  const t=new Date('2026-03-20T16:00:00'),now=new Date(),diff=t-now;
-  const b=document.getElementById('cdbadge');
-  if(diff<=0){b.textContent='🎉 Ippudu Ee Roju!';b.style.background='rgba(34,211,238,.2)';b.style.borderColor='rgba(34,211,238,.4)';b.style.color='#22D3EE';return;}
-  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
-  b.textContent=d>0?`⏳ ${d}d ${h}h ${m}m migilindi`:`⏳ ${h}h ${m}m ${s}s migilindi!`;
-}
-upCd();setInterval(upCd,1000);
+
 
 /* TYPEWRITER */
 const phrases=['Mee Kosam Mana Chivari Veda...','Meeru Maaku Family Laantivaallu!','Aa Memories Marchipoleemu!','MCA 1st Year Meeru Miss Avutaamu! 💛'];
