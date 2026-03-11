@@ -618,24 +618,9 @@ for(let i=0;i<120;i++){
   starsLayer.appendChild(s);
 }
 
-/* ============ VOICE GREETING ============ */
+/* ============ VOICE GREETING (MUTED) ============ */
 function speakGreeting(){
-  if(!window.speechSynthesis) return;
-  const utt = new SpeechSynthesisUtterance("Heartily Inviting you For Farewell party");
-  utt.lang = 'en-IN';
-  utt.rate = 0.9;
-  utt.pitch = 1.1;
-  utt.volume = 1;
-  // Try to find a good voice
-  const voices = window.speechSynthesis.getVoices();
-  const preferred = voices.find(v=>v.lang.startsWith('en-IN')) || voices.find(v=>v.lang.startsWith('en')) || null;
-  if(preferred) utt.voice = preferred;
-  window.speechSynthesis.speak(utt);
-}
-
-/* Make sure voices are loaded before speaking */
-if(window.speechSynthesis.getVoices().length === 0){
-  window.speechSynthesis.onvoiceschanged = () => {};
+   return; // voice disabled
 }
 
 /* ============ YOUTUBE PLAYER ============ */
