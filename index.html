@@ -8,18 +8,195 @@
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 :root {
-  --ink: #060410;
-  --purple: #6B21C8;
-  --pink: #EC4899;
-  --rose: #FB7185;
-  --amber: #F59E0B;
-  --gold: #FBBF24;
-  --cyan: #22D3EE;
-  --white: #F9F5FF;
-  --muted: rgba(249,245,255,0.5);
+  --ink: #04080F;
+  --deep: #0A0E1A;
+  --navy: #0D1B2A;
+  --blue: #1B4F72;
+  --teal: #1ABC9C;
+  --gold: #F4D03F;
+  --amber: #F39C12;
+  --rose: #E74C3C;
+  --pink: #E91E8C;
+  --cyan: #00D4FF;
+  --purple: #8E44AD;
+  --white: #F0F4FF;
+  --muted: rgba(240,244,255,0.45);
 }
 html { scroll-behavior: smooth; }
 body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hidden; min-height: 100vh; color: var(--white); }
+
+/* ============ ENTRANCE PAGE ============ */
+#entrancePage {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(145deg, #04080F 0%, #0A0E1A 30%, #0D1425 60%, #04080F 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+#entrancePage.exit {
+  opacity: 0; transform: scale(1.05);
+  pointer-events: none;
+}
+
+/* Stars BG */
+.stars-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.star { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d,3s) var(--dl,0s) ease-in-out infinite; }
+@keyframes twinkle { 0%,100%{opacity:.15;transform:scale(1)} 50%{opacity:.9;transform:scale(1.4)} }
+
+/* Entrance orbs */
+.ent-orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.eo1 { width:400px; height:400px; top:-80px; left:-80px; background:radial-gradient(circle,rgba(0,212,255,0.18),transparent 70%); animation:orbF 7s ease-in-out infinite; }
+.eo2 { width:350px; height:350px; bottom:-60px; right:-60px; background:radial-gradient(circle,rgba(233,30,140,0.2),transparent 70%); animation:orbF 9s 2s ease-in-out infinite; }
+.eo3 { width:280px; height:280px; top:40%; left:50%; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(244,208,63,0.12),transparent 70%); animation:orbF 6s 1s ease-in-out infinite; }
+@keyframes orbF { 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+.eo3 { animation:orbF3 6s 1s ease-in-out infinite; }
+@keyframes orbF3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.35)} }
+
+/* Entrance rotating ring */
+.ent-ring {
+  position: absolute; width: 340px; height: 340px; border-radius: 50%;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ink), var(--ink)) padding-box,
+              conic-gradient(from 0deg, var(--cyan), var(--pink), var(--gold), var(--teal), var(--cyan)) border-box;
+  animation: spinRing 6s linear infinite;
+}
+.ent-ring2 {
+  position: absolute; width: 420px; height: 420px; border-radius: 50%;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ink), var(--ink)) padding-box,
+              conic-gradient(from 180deg, var(--gold), var(--purple), var(--cyan), var(--gold)) border-box;
+  animation: spinRing 10s linear infinite reverse;
+  opacity: 0.4;
+}
+@keyframes spinRing { to { transform: rotate(360deg); } }
+
+.ent-content { position: relative; z-index: 2; text-align: center; padding: 0 28px; max-width: 420px; }
+
+.ent-year-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 40px; padding: 6px 18px; margin-bottom: 24px;
+  animation: fadeUp .8s .2s both;
+}
+.ent-year-badge span { font-size: 10px; font-weight: 700; letter-spacing: 4px; color: var(--cyan); text-transform: uppercase; }
+
+.ent-mca {
+  font-family: 'Cinzel', serif; font-size: clamp(11px,3.5vw,14px);
+  font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+  color: rgba(240,244,255,0.5); margin-bottom: 10px;
+  animation: fadeUp .8s .4s both;
+}
+
+.ent-heartly {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(28px, 8.5vw, 38px);
+  line-height: 1.35;
+  background: linear-gradient(135deg, #F4D03F 0%, #E91E8C 50%, #00D4FF 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(244,208,63,.4));
+  animation: fadeUp .9s .6s both, heartlyGlow 3s 1.5s ease-in-out infinite;
+  margin-bottom: 6px;
+}
+@keyframes heartlyGlow {
+  0%,100%{filter:drop-shadow(0 0 20px rgba(244,208,63,.3))}
+  50%{filter:drop-shadow(0 0 50px rgba(233,30,140,.6))}
+}
+
+.ent-sub {
+  font-family: 'Cinzel', serif; font-size: clamp(14px,4.5vw,18px);
+  font-weight: 600; color: rgba(240,244,255,0.75); letter-spacing: 2px;
+  animation: fadeUp .9s .8s both; margin-bottom: 6px;
+}
+.ent-for {
+  font-family: 'Pacifico', cursive; font-size: clamp(20px,6vw,26px);
+  color: var(--gold); text-shadow: 0 0 20px rgba(244,208,63,.5);
+  animation: fadeUp .9s 1s both; margin-bottom: 30px;
+}
+
+/* Divider */
+.ent-div { display: flex; align-items: center; gap: 12px; margin: 0 auto 32px; width: 80%; animation: fadeUp .9s 1.1s both; }
+.ent-div-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(244,208,63,.4), transparent); }
+.ent-div-icon { font-size: 18px; animation: spinStar 4s linear infinite; }
+@keyframes spinStar { to { transform: rotate(360deg); } }
+
+/* Click button */
+.ent-btn-wrap { animation: fadeUp 1s 1.3s both; position: relative; display: inline-block; }
+
+.ent-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(233,30,140,0.15), rgba(0,212,255,0.1));
+  border: 2px solid transparent;
+  border-radius: 60px; padding: 16px 32px; cursor: pointer;
+  font-family: 'Nunito', sans-serif; font-size: 17px; font-weight: 800;
+  color: var(--white); letter-spacing: .5px;
+  outline: none; text-decoration: none;
+  overflow: hidden;
+  background-clip: padding-box;
+  box-shadow: 0 0 40px rgba(233,30,140,0.25), 0 0 80px rgba(0,212,255,0.1);
+  transition: transform .2s, box-shadow .2s;
+}
+.ent-btn::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 62px;
+  background: conic-gradient(from var(--angle,0deg), var(--cyan), var(--pink), var(--gold), var(--teal), var(--cyan));
+  z-index: -1; animation: btnSpin 2.5s linear infinite;
+}
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes btnSpin { to { --angle: 360deg; } }
+
+.ent-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(4,8,15,0.92), rgba(10,14,26,0.92));
+  border-radius: 58px; z-index: 0;
+}
+.ent-btn span, .ent-btn .btn-icon { position: relative; z-index: 1; }
+.ent-btn:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(233,30,140,.45), 0 0 100px rgba(0,212,255,.2); }
+.ent-btn:active { transform: scale(.97); }
+
+.btn-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+  animation: btnIconPulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(233,30,140,.5);
+}
+@keyframes btnIconPulse {
+  0%,100%{transform:scale(1);box-shadow:0 0 15px rgba(233,30,140,.5)}
+  50%{transform:scale(1.15);box-shadow:0 0 30px rgba(0,212,255,.7)}
+}
+
+.btn-text-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.btn-click-label { font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
+.btn-main-text { font-size: 16px; font-weight: 800; }
+
+/* Pulse rings around button */
+.pulse-ring {
+  position: absolute; inset: -8px; border-radius: 68px;
+  border: 1.5px solid rgba(233,30,140,0.4);
+  animation: pulseOut 2s ease-out infinite;
+}
+.pulse-ring:nth-child(2) { inset: -16px; border-radius: 76px; animation-delay: .5s; border-color: rgba(0,212,255,0.25); }
+.pulse-ring:nth-child(3) { inset: -24px; border-radius: 84px; animation-delay: 1s; border-color: rgba(244,208,63,0.15); }
+@keyframes pulseOut { 0%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.15)} }
+
+/* Note text */
+.ent-note {
+  margin-top: 28px; display: flex; align-items: center; gap: 8px; justify-content: center;
+  animation: fadeUp 1s 1.6s both;
+}
+.ent-note-icon { font-size: 16px; animation: noteBounce 1s ease-in-out infinite; }
+@keyframes noteBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+.ent-note span { font-size: 11px; color: rgba(240,244,255,0.4); letter-spacing: 1.5px; font-style: italic; }
+
+/* Floating particles on entrance */
+.ent-particles { position: absolute; inset: 0; pointer-events: none; }
+.ep { position: absolute; border-radius: 50%; animation: epFloat var(--d) var(--dl) ease-in-out infinite; }
+@keyframes epFloat { 0%,100%{transform:translateY(0) rotate(0deg);opacity:.3} 50%{transform:translateY(-30px) rotate(180deg);opacity:.8} }
+
+/* ============ MAIN PAGE ============ */
+#mainPage { display: none; position: relative; z-index: 2; }
+#mainPage.show { display: block; }
+
 #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .float-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .fh { position: absolute; bottom: -50px; font-size: var(--s, 18px); animation: floatHeart var(--dur, 8s) var(--delay, 0s) ease-in infinite; opacity: 0; }
@@ -38,6 +215,22 @@ body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hi
 }
 .scroll-wrap { position: relative; z-index: 2; max-width: 430px; margin: 0 auto; padding: 0 0 60px; }
 
+/* Music control */
+#musicCtrl {
+  position: fixed; bottom: 24px; right: 18px; z-index: 9998;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(10,14,26,0.95), rgba(13,27,42,0.95));
+  border: 1.5px solid rgba(0,212,255,0.4);
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 0 20px rgba(0,212,255,0.25);
+  transition: transform .2s, box-shadow .2s;
+  font-size: 20px;
+}
+#musicCtrl.show { display: flex; }
+#musicCtrl:hover { transform: scale(1.1); box-shadow: 0 0 35px rgba(0,212,255,0.45); }
+#musicCtrl.playing { animation: musicPulse 1.5s ease-in-out infinite; }
+@keyframes musicPulse { 0%,100%{box-shadow:0 0 20px rgba(0,212,255,.25)} 50%{box-shadow:0 0 40px rgba(233,30,140,.5)} }
+
 /* OPENER */
 .opener {
   min-height: 100vh; display: flex; flex-direction: column;
@@ -46,73 +239,73 @@ body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hi
   position: relative; overflow: hidden;
 }
 .og { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
-.og1 { width: 320px; height: 320px; background: radial-gradient(circle, rgba(107,33,200,0.55), transparent 70%); top: 8%; left: 50%; transform: translateX(-50%); animation: gp1 4s ease-in-out infinite; }
-.og2 { width: 240px; height: 240px; background: radial-gradient(circle, rgba(236,72,153,0.4), transparent 70%); bottom: 12%; right: -8%; animation: gp2 5s 1s ease-in-out infinite; }
-.og3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%); bottom: 18%; left: -6%; animation: gp2 6s 2s ease-in-out infinite; }
+.og1 { width:320px; height:320px; background:radial-gradient(circle,rgba(0,212,255,0.35),transparent 70%); top:8%; left:50%; transform:translateX(-50%); animation:gp1 4s ease-in-out infinite; }
+.og2 { width:240px; height:240px; background:radial-gradient(circle,rgba(233,30,140,0.3),transparent 70%); bottom:12%; right:-8%; animation:gp2 5s 1s ease-in-out infinite; }
+.og3 { width:200px; height:200px; background:radial-gradient(circle,rgba(244,208,63,0.2),transparent 70%); bottom:18%; left:-6%; animation:gp2 6s 2s ease-in-out infinite; }
 @keyframes gp1 { 0%,100%{transform:translateX(-50%) scale(1);opacity:.7} 50%{transform:translateX(-50%) scale(1.3);opacity:1} }
 @keyframes gp2 { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.4);opacity:1} }
 
 .mca-badge {
   position: relative; display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 22px; margin-bottom: 28px; border-radius: 40px;
-  background: linear-gradient(135deg, rgba(107,33,200,0.4), rgba(236,72,153,0.3));
-  border: 1.5px solid rgba(251,191,36,0.5);
-  box-shadow: 0 0 28px rgba(251,191,36,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(233,30,140,0.12));
+  border: 1.5px solid rgba(0,212,255,0.4);
+  box-shadow: 0 0 28px rgba(0,212,255,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
   animation: badgePop .9s cubic-bezier(.34,1.56,.64,1) .3s both;
   z-index: 1;
 }
 .mca-badge::before {
   content: ''; position: absolute; inset: -2px; border-radius: 42px;
-  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan), var(--gold));
-  background-size: 300%; z-index: -1; animation: bspin 3s linear infinite; opacity: .65;
+  background: linear-gradient(90deg, var(--gold), var(--pink), var(--cyan), var(--teal), var(--gold));
+  background-size: 300%; z-index: -1; animation: bspin 3s linear infinite; opacity: .6;
 }
 @keyframes bspin { to { background-position: 300% center; } }
 @keyframes badgePop { from{opacity:0;transform:scale(.4) rotate(-12deg)} to{opacity:1;transform:scale(1) rotate(0)} }
-.mca-badge-text { font-family:'Cinzel',serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); text-shadow:0 0 12px rgba(251,191,36,.8); }
+.mca-badge-text { font-family:'Cinzel',serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--cyan); text-shadow:0 0 12px rgba(0,212,255,.8); }
 .ms { font-size:14px; display:inline-block; animation:msspin 3s linear infinite; }
 @keyframes msspin { to{transform:rotate(360deg)} }
 
 .opener-title {
   font-family: 'Cinzel', serif; font-size: clamp(50px,15vw,76px); font-weight: 900; line-height: 1;
-  background: linear-gradient(135deg, #FBBF24 0%, #F472B6 40%, #A78BFA 70%, #22D3EE 100%);
+  background: linear-gradient(135deg, #F4D03F 0%, #E91E8C 40%, #00D4FF 70%, #1ABC9C 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 32px rgba(251,191,36,.45));
+  filter: drop-shadow(0 0 32px rgba(0,212,255,.4));
   animation: titleRev 1.2s cubic-bezier(.22,1,.36,1) .6s both;
 }
-@keyframes titleRev { from{opacity:0;transform:translateY(50px) scale(.8);filter:blur(20px)} to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 32px rgba(251,191,36,.45))} }
-.opener-year { font-family:'Cinzel',serif; font-size:clamp(22px,7vw,34px); font-weight:400; color:rgba(249,245,255,.35); letter-spacing:9px; margin-top:6px; animation:fadeUp 1s .9s both; }
-.opener-line { width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:20px auto; animation:lgrow 1s 1.1s both; }
+@keyframes titleRev { from{opacity:0;transform:translateY(50px) scale(.8);filter:blur(20px)} to{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 32px rgba(0,212,255,.4))} }
+.opener-year { font-family:'Cinzel',serif; font-size:clamp(22px,7vw,34px); font-weight:400; color:rgba(240,244,255,.3); letter-spacing:9px; margin-top:6px; animation:fadeUp 1s .9s both; }
+.opener-line { width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); margin:20px auto; animation:lgrow 1s 1.1s both; }
 @keyframes lgrow { from{width:0;opacity:0} to{width:80px;opacity:1} }
-.opener-subtitle { font-family:'Pacifico',cursive; font-size:clamp(16px,5.5vw,21px); color:var(--rose); text-shadow:0 0 20px rgba(251,113,133,.5); animation:fadeUp 1s 1.2s both; min-height:30px; }
+.opener-subtitle { font-family:'Pacifico',cursive; font-size:clamp(16px,5.5vw,21px); color:var(--rose); text-shadow:0 0 20px rgba(231,76,60,.5); animation:fadeUp 1s 1.2s both; min-height:30px; }
 .scroll-hint { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; animation:fadeIn 1s 2s both; }
 .scroll-hint span { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
-.sarrow { width:20px; height:20px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg); animation:sarrowB 1.5s ease-in-out infinite; }
+.sarrow { width:20px; height:20px; border-right:2px solid var(--cyan); border-bottom:2px solid var(--cyan); transform:rotate(45deg); animation:sarrowB 1.5s ease-in-out infinite; }
 @keyframes sarrowB { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
 
 /* SECTION */
 .section { padding: 20px 16px; }
 .eyebrow { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
-.eyebrow-line { height:1.5px; flex:1; background:linear-gradient(90deg,transparent,rgba(251,191,36,.35)); }
-.eyebrow-text { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--gold); white-space:nowrap; }
+.eyebrow-line { height:1.5px; flex:1; background:linear-gradient(90deg,transparent,rgba(0,212,255,.3)); }
+.eyebrow-text { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--cyan); white-space:nowrap; }
 
 /* MEMORY CARDS */
 .mc {
   position: relative; border-radius: 20px;
-  background: linear-gradient(135deg, rgba(61,26,120,0.5) 0%, rgba(8,6,18,0.92) 100%);
-  border: 1px solid rgba(107,33,200,0.38);
+  background: linear-gradient(135deg, rgba(13,27,42,0.7) 0%, rgba(4,8,15,0.95) 100%);
+  border: 1px solid rgba(0,212,255,0.2);
   padding: 22px 20px; margin-bottom: 14px; overflow: hidden;
   transform: translateX(-45px); opacity: 0;
   transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .75s ease;
 }
 .mc.ev { transform: translateX(45px); }
 .mc.vis { transform: translateX(0); opacity: 1; }
-.mc::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--gold),var(--pink)); border-radius:4px 0 0 4px; }
-.mc::after { content:''; position:absolute; top:-30px; right:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle,rgba(107,33,200,.14),transparent 70%); pointer-events:none; }
+.mc::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,var(--cyan),var(--pink)); border-radius:4px 0 0 4px; }
+.mc::after { content:''; position:absolute; top:-30px; right:-30px; width:130px; height:130px; border-radius:50%; background:radial-gradient(circle,rgba(0,212,255,.1),transparent 70%); pointer-events:none; }
 .mc-emoji { font-size:28px; margin-bottom:9px; display:block; }
-.mc-title { font-family:'Cinzel',serif; font-size:clamp(12px,3.8vw,15px); font-weight:600; color:var(--gold); letter-spacing:.8px; margin-bottom:8px; }
-.mc-body { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); line-height:1.88; color:rgba(249,245,255,.9); }
+.mc-title { font-family:'Cinzel',serif; font-size:clamp(12px,3.8vw,15px); font-weight:600; color:var(--cyan); letter-spacing:.8px; margin-bottom:8px; }
+.mc-body { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); line-height:1.88; color:rgba(240,244,255,.9); }
 .mc-body b { color:var(--rose); font-style:italic; font-weight:600; }
-.mc-body u { text-decoration-color:var(--cyan); text-underline-offset:4px; color:var(--cyan); text-decoration-style:wavy; }
+.mc-body u { text-decoration-color:var(--teal); text-underline-offset:4px; color:var(--teal); text-decoration-style:wavy; }
 
 /* INVITE WRAP */
 .invite-wrap {
@@ -123,57 +316,57 @@ body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hi
 .invite-wrap.vis { transform: translateY(0); opacity: 1; }
 .invite-card {
   position: relative; border-radius: 28px; overflow: hidden;
-  background: linear-gradient(160deg, #120730 0%, #0A0420 60%, #160830 100%);
-  box-shadow: 0 0 0 1px rgba(251,191,36,.22), 0 0 70px rgba(107,33,200,.3), 0 30px 90px rgba(0,0,0,.65);
+  background: linear-gradient(160deg, #070D1A 0%, #04080F 60%, #0A0E1A 100%);
+  box-shadow: 0 0 0 1px rgba(0,212,255,.18), 0 0 70px rgba(0,50,100,.4), 0 30px 90px rgba(0,0,0,.7);
 }
-.cbt { height:3px; background:linear-gradient(90deg,var(--purple),var(--purple),var(--pink),var(--amber),var(--cyan),var(--purple)); background-size:400%; animation:cbflow 4s linear infinite; }
+.cbt { height:3px; background:linear-gradient(90deg,var(--cyan),var(--teal),var(--pink),var(--gold),var(--cyan)); background-size:400%; animation:cbflow 4s linear infinite; }
 @keyframes cbflow { to{background-position:400% center} }
 .ci { padding:28px 22px 32px; }
 .carb { position:absolute; border-radius:50%; pointer-events:none; filter:blur(55px); }
-.orb1 { width:190px; height:190px; top:-40px; right:-40px; background:rgba(107,33,200,.25); animation:of1 6s ease-in-out infinite; }
-.orb2 { width:150px; height:150px; bottom:-30px; left:-30px; background:rgba(236,72,153,.2); animation:of1 8s 2s ease-in-out infinite; }
-.orb3 { width:110px; height:110px; top:45%; left:45%; background:rgba(34,211,238,.12); animation:of1 7s 4s ease-in-out infinite; }
+.orb1 { width:190px; height:190px; top:-40px; right:-40px; background:rgba(0,212,255,.15); animation:of1 6s ease-in-out infinite; }
+.orb2 { width:150px; height:150px; bottom:-30px; left:-30px; background:rgba(233,30,140,.12); animation:of1 8s 2s ease-in-out infinite; }
+.orb3 { width:110px; height:110px; top:45%; left:45%; background:rgba(244,208,63,.08); animation:of1 7s 4s ease-in-out infinite; }
 @keyframes of1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(10px,-15px) scale(1.1)} 66%{transform:translate(-8px,10px) scale(.9)} }
 
 .ch { text-align:center; margin-bottom:22px; position:relative; }
-.cfb { display:inline-flex; align-items:center; gap:6px; background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.32); border-radius:30px; padding:5px 14px; margin-bottom:13px; }
-.cfb span { font-size:9px; font-weight:700; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+.cfb { display:inline-flex; align-items:center; gap:6px; background:rgba(0,212,255,.08); border:1px solid rgba(0,212,255,.28); border-radius:30px; padding:5px 14px; margin-bottom:13px; }
+.cfb span { font-size:9px; font-weight:700; letter-spacing:3px; color:var(--cyan); text-transform:uppercase; }
 .cts { font-family:'Crimson Pro',serif; font-size:clamp(13px,3.8vw,16px); color:var(--muted); font-style:italic; margin-bottom:5px; }
 .ctb {
   font-family:'Cinzel',serif; font-size:clamp(27px,8.5vw,36px); font-weight:700;
-  background:linear-gradient(135deg,#FBBF24,#F9A8D4,#A78BFA);
+  background:linear-gradient(135deg,#F4D03F,#E91E8C,#00D4FF);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 16px rgba(251,191,36,.3)); line-height:1.15;
+  filter:drop-shadow(0 0 16px rgba(0,212,255,.3)); line-height:1.15;
 }
-.ctag { font-family:'Pacifico',cursive; font-size:clamp(14px,4.5vw,17px); color:var(--rose); margin-top:8px; text-shadow:0 0 15px rgba(251,113,133,.5); }
+.ctag { font-family:'Pacifico',cursive; font-size:clamp(14px,4.5vw,17px); color:var(--rose); margin-top:8px; text-shadow:0 0 15px rgba(231,76,60,.5); }
 .gdiv { display:flex; align-items:center; gap:6px; margin:20px 0; }
-.gl { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(251,191,36,.28),transparent); }
-.gm { width:6px; height:6px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 8px var(--gold); flex-shrink:0; }
+.gl { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(0,212,255,.25),transparent); }
+.gm { width:6px; height:6px; background:var(--cyan); transform:rotate(45deg); box-shadow:0 0 8px var(--cyan); flex-shrink:0; }
 .gmb { width:10px; height:10px; }
-.mblock { background:linear-gradient(135deg,rgba(236,72,153,.08),rgba(167,139,250,.05)); border:1px solid rgba(236,72,153,.2); border-radius:16px; padding:18px 16px; margin:16px 0; position:relative; overflow:hidden; }
-.mblock::after { content:'❝'; font-family:'Cinzel',serif; font-size:80px; color:rgba(236,72,153,.06); position:absolute; top:-5px; left:5px; line-height:1; pointer-events:none; }
-.mblock p { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); font-style:italic; line-height:1.9; color:rgba(249,245,255,.9); position:relative; z-index:1; }
+.mblock { background:linear-gradient(135deg,rgba(233,30,140,.06),rgba(0,212,255,.04)); border:1px solid rgba(233,30,140,.18); border-radius:16px; padding:18px 16px; margin:16px 0; position:relative; overflow:hidden; }
+.mblock::after { content:'❝'; font-family:'Cinzel',serif; font-size:80px; color:rgba(233,30,140,.05); position:absolute; top:-5px; left:5px; line-height:1; pointer-events:none; }
+.mblock p { font-family:'Crimson Pro',serif; font-size:clamp(15px,4.5vw,18px); font-style:italic; line-height:1.9; color:rgba(240,244,255,.9); position:relative; z-index:1; }
 .mblock p b { color:var(--cyan); font-style:normal; font-weight:600; }
 .mblock p .ht { color:var(--gold); font-style:normal; font-weight:700; }
-.ds { background:linear-gradient(135deg,rgba(251,191,36,.07),rgba(251,191,36,.03)); border:1px solid rgba(251,191,36,.2); border-radius:20px; padding:22px 16px; text-align:center; position:relative; overflow:hidden; margin:0 0 16px; }
-.ds::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.1),transparent 60%); pointer-events:none; }
-.dlabel { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(251,191,36,.45); margin-bottom:6px; }
-.dbig { font-family:'Cinzel',serif; font-size:clamp(64px,20vw,92px); font-weight:900; line-height:.9; background:linear-gradient(180deg,#FBBF24 0%,#D97706 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 4px 22px rgba(251,191,36,.45)); animation:dglow 3s ease-in-out infinite; }
-@keyframes dglow { 0%,100%{filter:drop-shadow(0 4px 22px rgba(251,191,36,.4))} 50%{filter:drop-shadow(0 4px 45px rgba(251,191,36,.85))} }
+.ds { background:linear-gradient(135deg,rgba(244,208,63,.06),rgba(244,208,63,.02)); border:1px solid rgba(244,208,63,.18); border-radius:20px; padding:22px 16px; text-align:center; position:relative; overflow:hidden; margin:0 0 16px; }
+.ds::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(244,208,63,.08),transparent 60%); pointer-events:none; }
+.dlabel { font-size:9px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(244,208,63,.4); margin-bottom:6px; }
+.dbig { font-family:'Cinzel',serif; font-size:clamp(64px,20vw,92px); font-weight:900; line-height:.9; background:linear-gradient(180deg,#F4D03F 0%,#E67E22 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 4px 22px rgba(244,208,63,.45)); animation:dglow 3s ease-in-out infinite; }
+@keyframes dglow { 0%,100%{filter:drop-shadow(0 4px 22px rgba(244,208,63,.4))} 50%{filter:drop-shadow(0 4px 45px rgba(244,208,63,.85))} }
 .dmy { font-family:'Cinzel',serif; font-size:clamp(16px,5vw,22px); color:var(--gold); letter-spacing:4px; margin-top:4px; }
 .dday { font-size:11px; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
-.dcb { display:inline-block; margin-top:12px; background:rgba(236,72,153,.15); border:1px solid rgba(236,72,153,.3); border-radius:20px; padding:4px 14px; font-size:11px; color:var(--rose); font-weight:600; letter-spacing:1px; }
+.dcb { display:inline-block; margin-top:12px; background:rgba(233,30,140,.12); border:1px solid rgba(233,30,140,.28); border-radius:20px; padding:4px 14px; font-size:18px; color:var(--rose); font-weight:600; letter-spacing:1px; }
 .ips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
-.ip { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px 12px; text-align:center; transition:border-color .3s,background .3s; }
-.ip:hover { border-color:rgba(251,191,36,.3); background:rgba(251,191,36,.05); }
+.ip { background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); border-radius:16px; padding:14px 12px; text-align:center; transition:border-color .3s,background .3s; }
+.ip:hover { border-color:rgba(0,212,255,.25); background:rgba(0,212,255,.04); }
 .pi { font-size:22px; margin-bottom:5px; }
-.pl { font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,.28); margin-bottom:3px; }
+.pl { font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,.25); margin-bottom:3px; }
 .pv { font-family:'Crimson Pro',serif; font-size:clamp(13px,4vw,16px); color:var(--white); font-weight:600; line-height:1.3; }
-.os { text-align:center; margin:20px 0 8px; padding:16px; background:rgba(107,33,200,.1); border:1px solid rgba(107,33,200,.25); border-radius:16px; }
+.os { text-align:center; margin:20px 0 8px; padding:16px; background:rgba(0,212,255,.06); border:1px solid rgba(0,212,255,.2); border-radius:16px; }
 .ol { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-.on { font-family:'Cinzel',serif; font-size:clamp(18px,6vw,24px); font-weight:700; background:linear-gradient(135deg,var(--cyan),var(--purple)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 15px rgba(34,211,238,.4)); }
+.on { font-family:'Cinzel',serif; font-size:clamp(18px,6vw,24px); font-weight:700; background:linear-gradient(135deg,var(--cyan),var(--teal)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 15px rgba(0,212,255,.4)); }
 .od { font-size:11px; color:var(--muted); margin-top:3px; letter-spacing:1px; }
-.cbot { border-top:1px solid rgba(255,255,255,.05); padding-top:20px; margin-top:20px; text-align:center; }
+.cbot { border-top:1px solid rgba(255,255,255,.04); padding-top:20px; margin-top:20px; text-align:center; }
 .cbot p { font-family:'Pacifico',cursive; font-size:clamp(14px,4.5vw,17px); color:var(--rose); line-height:1.7; }
 .cbots { font-size:11px; color:var(--muted); margin-top:10px; letter-spacing:1px; }
 
@@ -181,276 +374,425 @@ body { background: var(--ink); font-family: 'Nunito', sans-serif; overflow-x: hi
 @keyframes fadeIn { from{opacity:0} to{opacity:1} }
 ::-webkit-scrollbar { width:3px; }
 ::-webkit-scrollbar-track { background:var(--ink); }
-::-webkit-scrollbar-thumb { background:var(--purple); border-radius:2px; }
-.dcb{
-font-size:18px;
-font-weight:600;
-color:#ff4d6d;
-margin-top:6px;
-}
+::-webkit-scrollbar-thumb { background:var(--cyan); border-radius:2px; }
 </style>
 </head>
 <body>
-<canvas id="bgCanvas"></canvas>
-<div class="float-hearts" id="hearts"></div>
-<div id="confettiLayer"></div>
 
-<div class="scroll-wrap">
+<!-- ============ ENTRANCE PAGE ============ -->
+<div id="entrancePage">
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="ent-orb eo1"></div>
+  <div class="ent-orb eo2"></div>
+  <div class="ent-orb eo3"></div>
+  <div class="ent-ring"></div>
+  <div class="ent-ring2"></div>
 
-  <!-- OPENER -->
-  <section class="opener">
-    <div class="og og1"></div>
-    <div class="og og2"></div>
-    <div class="og og3"></div>
-    <div class="mca-badge">
-      <span class="ms">✦</span>
-      <span class="mca-badge-text">MCA 1st Year Presents</span>
-      <span class="ms">✦</span>
+  <div class="ent-content">
+    <div class="ent-year-badge">
+      <span>✦ 2026 ✦</span>
     </div>
-    <h1 class="opener-title">FAREWELL</h1>
-    <div class="opener-year">2 0 2 6</div>
-    <div class="opener-line"></div>
-    <p class="opener-subtitle" id="typedText">Mee Kosam Mana Chivari Korika...</p>
-    <div class="scroll-hint">
-      <span>Scroll</span>
-      <div class="sarrow"></div>
-    </div>
-  </section>
+    <div class="ent-mca">MCA 1st Year</div>
+    <div class="ent-heartly">Heartily Inviting You</div>
+    <div class="ent-sub">For Our Grand</div>
+    <div class="ent-for">Farewell Party 🎓</div>
 
-  <!-- ABOUT SENIORS -->
-  <section class="section">
-    <div class="eyebrow">
-      <div class="eyebrow-text">💛 Mana  Seniors Gurinchi</div>
-      <div class="eyebrow-line"></div>
+    <div class="ent-div">
+      <div class="ent-div-line"></div>
+      <div class="ent-div-icon">✦</div>
+      <div class="ent-div-line"></div>
     </div>
 
-    <div class="mc">
-      <span class="mc-emoji">🎉</span>
-      <div class="mc-title">Meeru Chesina Freshers — Maaku Life Long Gurthupettukuntam!</div>
-      <p class="mc-body">
-        Last year, <b>meeru ma kosam organize chesina aa freshers</b> — adi maaku oka peddha surprise laantidhi. 
-        Aa rojuni Memu <u>eppudu marchipolemu</u>. Mee planning, mee energy, mee love — anni kalisi 
-        oka <b>magical Day Ni</b> ichharu 🥺
-      </p>
+    <div class="ent-btn-wrap">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <button class="ent-btn" id="enterBtn" onclick="enterMainPage()">
+        <div class="btn-icon">👆</div>
+        <div class="btn-text-wrap">
+          <span class="btn-click-label">Click Here</span>
+          <span class="btn-main-text">Enter Farewell</span>
+        </div>
+      </button>
     </div>
 
-    <div class="mc ev">
-      <span class="mc-emoji">🤝</span>
-      <div class="mc-title">Meeru Maaku Seniors Kaadhu — Well Wisher Friends!</div>
-      <p class="mc-body">
-        Mee tho unna prathi roju <b>oka kotta vishayam nerchukunnamu</b>. Doubts vachhinappudu 
-        <u>meeru always ready ga undevaaru</u>. Exams ki bhayapadutunnappudu — 
-        <b>"Ayyo easy ra, nenu help chestaa"</b> ani cheppinappudu chaalaa dhairyam vachhedhi. 
-        Meeru okka batch kaadhu — <b>okka family!</b> 💙<b><br>Ani Antam Anukuntunnra Eppudu Bro College Ki ochharu Miru 😄</b><br>Nijanga Cheppalante Miru Enthamandho Kuda Maku Teleedu
-      </p>
+    <div class="ent-note">
+      <span class="ent-note-icon">🔊</span>
+      <span>Music will play on entry</span>
     </div>
+  </div>
+</div>
 
-    <div class="mc">
-      <span class="mc-emoji">😄</span>
-      <div class="mc-title">Mee Navvulu, Mee Jokes !</div>
-      <p class="mc-body">
+<!-- ============ MAIN PAGE ============ -->
+<div id="mainPage">
+  <canvas id="bgCanvas"></canvas>
+  <div class="float-hearts" id="hearts"></div>
+  <div id="confettiLayer"></div>
 
+  <!-- Music Control Button -->
+  <div id="musicCtrl" title="Toggle Music">🎵</div>
+
+  <!-- YouTube iframe hidden -->
+  <div id="ytContainer" style="position:fixed;bottom:-200px;left:-200px;width:1px;height:1px;overflow:hidden;z-index:-1;pointer-events:none;">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <div class="scroll-wrap">
+
+    <!-- OPENER -->
+    <section class="opener">
+      <div class="og og1"></div>
+      <div class="og og2"></div>
+      <div class="og og3"></div>
+      <div class="mca-badge">
+        <span class="ms">✦</span>
+        <span class="mca-badge-text">MCA 1st Year Presents</span>
+        <span class="ms">✦</span>
+      </div>
+      <h1 class="opener-title">FAREWELL</h1>
+      <div class="opener-year">2 0 2 6</div>
+      <div class="opener-line"></div>
+      <p class="opener-subtitle" id="typedText">Mee Kosam Mana Chivari Korika...</p>
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="sarrow"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SENIORS -->
+    <section class="section">
+      <div class="eyebrow">
+        <div class="eyebrow-text">💛 Mana Seniors Gurinchi</div>
+        <div class="eyebrow-line"></div>
+      </div>
+
+      <div class="mc">
+        <span class="mc-emoji">🎉</span>
+        <div class="mc-title">Meeru Chesina Freshers — Maaku Life Long Gurthupettukuntam!</div>
+        <p class="mc-body">
+          Last year, <b>meeru ma kosam organize chesina aa freshers</b> — adi maaku oka peddha surprise laantidhi. 
+          Aa rojuni Memu <u>eppudu marchipolemu</u>. Mee planning, mee energy, mee love — anni kalisi 
+          oka <b>magical Day Ni</b> ichharu 🥺
+        </p>
+      </div>
+
+      <div class="mc ev">
+        <span class="mc-emoji">🤝</span>
+        <div class="mc-title">Meeru Maaku Seniors Kaadhu — Well Wisher Friends!</div>
+        <p class="mc-body">
+          Mee tho unna prathi roju <b>oka kotta vishayam nerchukunnamu</b>. Doubts vachhinappudu 
+          <u>meeru always ready ga undevaaru</u>. Exams ki bhayapadutunnappudu — 
+          <b>"Ayyo easy ra, nenu help chestaa"</b> ani cheppinappudu chaalaa dhairyam vachhedhi. 
+          Meeru okka batch kaadhu — <b>okka family!</b> 💙<b><br>Ani Antam Anukuntunnra Eppudu Bro College Ki ochharu Miru 😄</b><br>Nijanga Cheppalante Miru Enthamandho Kuda Maku Teleedu
+        </p>
+      </div>
+
+      <div class="mc">
+        <span class="mc-emoji">😄</span>
+        <div class="mc-title">Mee Navvulu, Mee Jokes !</div>
+        <p class="mc-body">
 Appudappudu campus lo kanipiste mem doubt padevallam — 
-“Guest lecturer aa? lekapothe celebrity visit aa?” ani! 😂
+"Guest lecturer aa? lekapothe celebrity visit aa?" ani! 😂
 
 Ippudu farewell lo malli chustam maaku oka doubt — 
-“Meeru asalu college life enjoy chesara… 
-leka attendance sheet ki suspense create chesara?” 😜
+"Meeru asalu college life enjoy chesara… 
+leka attendance sheet ki suspense create chesara?" 😜
 
 Simple ga cheppali ante… 
 <b>college ki regular ga raakapoyina, 
 meru andariki gurthunde batch mate meeru!</b> 🌟
 ndhuku Ante MCA Batch Starting Batch mere kabatti college ki.😜
-</p>
-    </div>
+        </p>
+      </div>
 
-   <div class="mc ev">
-  <span class="mc-emoji">💫</span>
-  <div class="mc-title">Mee Chapter Close Avuthundi… Memories Matram Forever!</div>
-  <p class="mc-body">
-    Nijanga cheppali ante… college life lo chala moments 
-    <b>automatic ga mee gurthulu tho connect ayipoyayi.</b>
+      <div class="mc ev">
+        <span class="mc-emoji">💫</span>
+        <div class="mc-title">Mee Chapter Close Avuthundi… Memories Matram Forever!</div>
+        <p class="mc-body">
+          Nijanga cheppali ante… college life lo chala moments 
+          <b>automatic ga mee gurthulu tho connect ayipoyayi.</b>
+          Mee style, mee smile, mee random appearances — 
+          avi anni campus ki oka <u>special vibe</u> ichayi.
+          Ippudu meeru next journey start chestunnaru… 
+          maaku konchem <b>proud feeling</b>, konchem <b>miss avuthunnam ane feeling</b> rendu kalisi vastunnayi.
+          Life lo ekkadiki vellina okati matram marchipokandi — 
+          <b>mee kosam eppudu cheer chese batch ikkade undi!</b> 🌟
+        </p>
+      </div>
+    </section>
 
-    Mee style, mee smile, mee random appearances — 
-    avi anni campus ki oka <u>special vibe</u> ichayi.
+    <!-- INVITATION CARD -->
+    <div class="invite-wrap" id="invWrap">
+      <div class="invite-card">
+        <div class="cbt"></div>
+        <div class="carb orb1"></div>
+        <div class="carb orb2"></div>
+        <div class="carb orb3"></div>
+        <div class="ci">
 
-    Ippudu meeru next journey start chestunnaru… 
-    maaku konchem <b>proud feeling</b>, konchem <b>miss avuthunnam ane feeling</b> rendu kalisi vastunnayi.
+          <div class="ch">
+            <div class="cfb"><span>⭐ Official Invitation ⭐</span></div>
+            <div class="cts">Aa Sad Feeling Ni E Farewell Party Tho fill cheddam...</div>
+            <div class="ctb">Mana Farewell<br>Celebration</div>
+            <div class="ctag">Aagani Memories, Again Fun! 🌸</div>
+          </div>
 
-    Life lo ekkadiki vellina okati matram marchipokandi — 
-    <b>mee kosam eppudu cheer chese batch ikkade undi!</b> 🌟
-  </p>
-</div>
-  </section>
+          <div class="gdiv">
+            <div class="gl"></div>
+            <div class="gm"></div>
+            <div class="gm gmb"></div>
+            <div class="gm"></div>
+            <div class="gl"></div>
+          </div>
 
-  <!-- INVITATION CARD -->
-  <div class="invite-wrap" id="invWrap">
-    <div class="invite-card">
-      <div class="cbt"></div>
-      <div class="carb orb1"></div>
-      <div class="carb orb2"></div>
-      <div class="carb orb3"></div>
-      <div class="ci">
+          <div class="mblock">
+            <p>
+"Mee tho full <b>one year</b> spend cheyyaledu… kani meeru create chesina 
+<span class="ht">memories matram lifetime package</span> laa maatho untayi! 😄  
+Mee graduation ni celebrate cheyyadaaniki, mariyu 
+<b>mee tho oka chivari fun moment share</b> cheyyadaaniki — 
+<span class="ht">MCA 1st Year</span> nundi meeku heartfully invitation!  
+So please raandi… navvukundam, photos teesukundam, 
+inka konni <b>last-minute memories create cheddam!</b> 🎊
+            </p>
+          </div>
 
-        <div class="ch">
-          <div class="cfb"><span>⭐ Official Invitation ⭐</span></div>
-          <div class="cts">Aa Sad Feeling Ni E Ferwel Party Tho fill cheddam...</div>
-          <div class="ctb">Mana Farewell<br>Celebration</div>
-          <div class="ctag">Aagani Memories, Again Fun! 🌸</div>
-        </div>
+          <div class="ds">
+            <div class="dlabel">✦ Save This Date ✦</div>
+            <div class="dbig">29</div>
+            <div class="dmy">MARCH · 2026</div>
+            <div class="dday">Sunday Morning</div>
+            <div class="dcb" id="cdbadge">Loading...</div>
+          </div>
 
-        <div class="gdiv">
-          <div class="gl"></div>
-          <div class="gm"></div>
-          <div class="gm gmb"></div>
-          <div class="gm"></div>
-          <div class="gl"></div>
-        </div>
+          <div class="ips">
+            <div class="ip"><div class="pi">🎓</div><div class="pl">Occasion</div><div class="pv">Farewell<br>Party</div></div>
+            <div class="ip"><div class="pi">⏰</div><div class="pl">Samayam</div><div class="pv">Morning<br>10:00 AM+</div></div>
+            <div class="ip"><div class="pi">👑</div><div class="pl">Guests of Honour</div><div class="pv">MCA 2nd Year<br>Seniors</div></div>
+            <div class="ip"><div class="pi">🎊</div><div class="pl">Vibes</div><div class="pv">Fun, Music,<br>Memories!</div></div>
+          </div>
 
-        <div class="mblock">
-         <p>
-  "Mee tho full <b>one year</b> spend cheyyaledu… kani meeru create chesina 
-  <span class="ht">memories matram lifetime package</span> laa maatho untayi! 😄  
+          <div class="gdiv">
+            <div class="gl"></div>
+            <div class="gm" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
+            <div class="gl"></div>
+          </div>
 
-  Mee graduation ni celebrate cheyyadaaniki, mariyu 
-  <b>mee tho oka chivari fun moment share</b> cheyyadaaniki — 
-  <span class="ht">MCA 1st Year</span> nundi meeku heartfully invitation!  
+          <div class="os">
+            <div class="ol">Organize Chestunnaaru</div>
+            <div class="on">✦ MCA 1st Year ✦</div>
+            <div class="od">Department of Computer Applications · Batch 2025–2027</div>
+          </div>
 
-  So please raandi… navvukundam, photos teesukundam, 
-  inka konni <b>last-minute memories create cheddam!</b> 🎊
-</p>
-        </div>
-
-       <div class="ds">
-  <div class="dlabel">✦ Save This Date ✦</div>
-  <div class="dbig">29</div>
-  <div class="dmy">MARCH · 2026</div>
-  <div class="dday">Sunday Morning</div>
-  <div class="dcb" id="cdbadge">Loading...</div>
-</div>
-
-<script>
-
-// Target date (29 March 2026, 9:00 AM IST example)
-const targetDate = new Date("2026-03-29T09:00:00+05:30").getTime();
-
-function updateCountdown() {
-
-  const now = new Date().getTime();
-  const distance = targetDate - now;
-
-  if (distance <= 0) {
-    document.getElementById("cdbadge").innerHTML = "The Day Has Arrived 🎉";
-    return;
-  }
-
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
-
-  document.getElementById("cdbadge").innerHTML =
-    days + " Days " + hours + " Hrs " + minutes + " Min " + seconds + " Sec";
-
-}
-
-setInterval(updateCountdown, 1000);
-updateCountdown();
-
-</script>
-        <div class="ips">
-          <div class="ip"><div class="pi">🎓</div><div class="pl">Occasion</div><div class="pv">Farewell<br>Party</div></div>
-          <div class="ip"><div class="pi">⏰</div><div class="pl">Samayam</div><div class="pv">Morning<br>10:00 AM+</div></div>
-          <div class="ip"><div class="pi">👑</div><div class="pl">Guests of Honour</div><div class="pv">MCA 2nd Year<br>Seniors</div></div>
-          <div class="ip"><div class="pi">🎊</div><div class="pl">Vibes</div><div class="pv">Fun, Music,<br>Memories!</div></div>
-        </div>
-
-        <div class="gdiv">
-          <div class="gl"></div>
-          <div class="gm" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></div>
-          <div class="gl"></div>
-        </div>
-
-        <div class="os">
-          <div class="ol">Organize Chestunnaaru</div>
-          <div class="on">✦ MCA 1st Year ✦</div>
-          <div class="od">Department of Computer Applications · Batch 2025–2027</div>
-        </div>
-
-        <div class="cbot">
-          <p>Mee navvulu, mee jaokes, mee stories —<br>anni maatho share Cheskondi! 💛</p>
-          <div class="cbots">With Love · MCA 1st Year Family 🌸</div>
+          <div class="cbot">
+            <p>Mee navvulu, mee jaokes, mee stories —<br>anni maatho share Cheskondi! 💛</p>
+            <div class="cbots">With Love · MCA 1st Year Family 🌸</div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div style="text-align:center;padding:16px 0 10px;animation:fadeIn 1s .5s both;opacity:0">
-    <div style="display:flex;justify-content:center;gap:16px;font-size:26px;margin-bottom:14px">
-      <span style="animation:flt 2s ease-in-out infinite">🥂</span>
-      <span style="animation:flt 2s .3s ease-in-out infinite">🌟</span>
-      <span style="animation:flt 2s .6s ease-in-out infinite">🎓</span>
-      <span style="animation:flt 2s .9s ease-in-out infinite">💛</span>
-      <span style="animation:flt 2s 1.2s ease-in-out infinite">🌸</span>
+    <div style="text-align:center;padding:16px 0 10px;animation:fadeIn 1s .5s both;opacity:0">
+      <div style="display:flex;justify-content:center;gap:16px;font-size:26px;margin-bottom:14px">
+        <span style="animation:flt 2s ease-in-out infinite">🥂</span>
+        <span style="animation:flt 2s .3s ease-in-out infinite">🌟</span>
+        <span style="animation:flt 2s .6s ease-in-out infinite">🎓</span>
+        <span style="animation:flt 2s .9s ease-in-out infinite">💛</span>
+        <span style="animation:flt 2s 1.2s ease-in-out infinite">🌸</span>
+      </div>
+      <p style="font-family:'Pacifico',cursive;font-size:12px;color:rgba(240,244,255,.18)">Made with 💜 · MCA 1st Year · 2026</p>
     </div>
-    <p style="font-family:'Pacifico',cursive;font-size:12px;color:rgba(249,245,255,.22)">Made with 💜 · MCA 1st Year · 2026</p>
+    <style>@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}</style>
   </div>
-  <style>@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}</style>
 </div>
 
+<!-- Voice note: Heartly Inviting you For Ferwell party -->
+
 <script>
-/* CANVAS PARTICLES */
-const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');
-let W,H,parts=[];
-function rsz(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-rsz();window.addEventListener('resize',rsz);
-const pal=['rgba(251,191,36,','rgba(236,72,153,','rgba(34,211,238,','rgba(167,139,250,','rgba(251,113,133,'];
-class P{
-  constructor(){this.res();}
-  res(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.8+.3;this.vx=(Math.random()-.5)*.3;this.vy=-(Math.random()*.4+.1);this.maxL=Math.random()*200+100;this.age=0;this.col=pal[Math.floor(Math.random()*pal.length)];}
-  upd(){this.x+=this.vx;this.y+=this.vy;this.age++;if(this.age>this.maxL||this.y<-10)this.res();}
-  drw(){const a=Math.sin((this.age/this.maxL)*Math.PI)*.7;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.col+a+')';ctx.fill();}
+/* ============ STARS ============ */
+const starsLayer = document.getElementById('starsLayer');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*2.5+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${Math.random()*4+2}s;--dl:${Math.random()*5}s`;
+  starsLayer.appendChild(s);
 }
-for(let i=0;i<130;i++)parts.push(new P());
-function drwConn(){for(let i=0;i<parts.length;i++){for(let j=i+1;j<parts.length;j++){const dx=parts[i].x-parts[j].x,dy=parts[i].y-parts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<85){ctx.beginPath();ctx.moveTo(parts[i].x,parts[i].y);ctx.lineTo(parts[j].x,parts[j].y);ctx.strokeStyle=`rgba(107,33,200,${(1-d/85)*.07})`;ctx.lineWidth=.5;ctx.stroke();}}}}
-function anim(){
-  ctx.clearRect(0,0,W,H);
-  const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H));
-  g.addColorStop(0,'rgba(12,5,22,1)');g.addColorStop(1,'rgba(4,2,10,1)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  drwConn();parts.forEach(p=>{p.upd();p.drw();});
-  requestAnimationFrame(anim);
+
+/* ============ VOICE GREETING ============ */
+function speakGreeting(){
+  if(!window.speechSynthesis) return;
+  const utt = new SpeechSynthesisUtterance("Heartily Inviting you For Farewell party");
+  utt.lang = 'en-IN';
+  utt.rate = 0.9;
+  utt.pitch = 1.1;
+  utt.volume = 1;
+  // Try to find a good voice
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v=>v.lang.startsWith('en-IN')) || voices.find(v=>v.lang.startsWith('en')) || null;
+  if(preferred) utt.voice = preferred;
+  window.speechSynthesis.speak(utt);
 }
-anim();
 
-/* FLOATING HEARTS */
-const hc=document.getElementById('hearts');
-const hch=['💛','🌸','⭐','✨','💜','🎊','💫','🌟','🎓','💙'];
-for(let i=0;i<20;i++){const h=document.createElement('div');h.className='fh';h.textContent=hch[Math.floor(Math.random()*hch.length)];const sz=Math.random()*14+11;h.style.cssText=`--s:${sz}px;--dur:${Math.random()*10+8}s;--delay:${Math.random()*14}s;--drift:${(Math.random()-.5)*130}px;--rot:${(Math.random()-.5)*60}deg;left:${Math.random()*100}%`;hc.appendChild(h);}
-
-/* CONFETTI */
-const cl=document.getElementById('confettiLayer');
-const cc=['#FBBF24','#EC4899','#22D3EE','#A78BFA','#FB7185','#34D399','#F472B6'];
-for(let i=0;i<35;i++){const c=document.createElement('div');c.className='cp';const isC=Math.random()>.5;c.style.cssText=`left:${Math.random()*100}%;background:${cc[Math.floor(Math.random()*cc.length)]};--dur:${Math.random()*8+6}s;--delay:${Math.random()*12}s;--rot:${Math.random()*720}deg;--drift:${(Math.random()-.5)*160}px;--br:${isC?'50%':'2px'};width:${Math.random()*6+4}px;height:${Math.random()*6+4}px`;cl.appendChild(c);}
-
-/* SCROLL REVEAL */
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
-document.querySelectorAll('.mc,.invite-wrap').forEach(el=>obs.observe(el));
-
-/* COUNTDOWN */
-
-
-/* TYPEWRITER */
-const phrases=['Mee Kosam Mana Chivari Veda...','Meeru Maaku Family Laantivaallu!','Aa Memories Marchipoleemu!','MCA 1st Year Meeru Miss Avutaamu! 💛'];
-let pi=0,ci=0,del=false;
-const tel=document.getElementById('typedText');
-function type(){
-  const cur=phrases[pi];
-  if(!del){tel.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,2400);return;}}
-  else{tel.textContent=cur.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
-  setTimeout(type,del?38:72);
+/* Make sure voices are loaded before speaking */
+if(window.speechSynthesis.getVoices().length === 0){
+  window.speechSynthesis.onvoiceschanged = () => {};
 }
-setTimeout(type,1800);
+
+/* ============ YOUTUBE PLAYER ============ */
+let ytPlayer = null;
+let musicPlaying = false;
+
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('ytPlayer',{
+    height:'1', width:'1',
+    videoId: 'uxr_4PaCLsg',
+    playerVars:{
+      autoplay:0,
+      loop:1,
+      playlist:'uxr_4PaCLsg',
+      controls:0,
+      disablekb:1,
+      fs:0,
+      modestbranding:1
+    },
+    events:{
+      onReady: function(e){ e.target.setVolume(70); }
+    }
+  });
+}
+
+function loadYTApi(){
+  if(document.getElementById('ytApiScript')) return;
+  const tag=document.createElement('script');
+  tag.id='ytApiScript';
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+}
+
+function playMusic(){
+  if(ytPlayer && ytPlayer.playVideo){
+    ytPlayer.playVideo();
+    musicPlaying=true;
+    document.getElementById('musicCtrl').textContent='🔊';
+    document.getElementById('musicCtrl').classList.add('playing');
+  } else {
+    // retry after short delay
+    setTimeout(playMusic, 1200);
+  }
+}
+
+function toggleMusic(){
+  if(!ytPlayer) return;
+  if(musicPlaying){
+    ytPlayer.pauseVideo();
+    musicPlaying=false;
+    document.getElementById('musicCtrl').textContent='🎵';
+    document.getElementById('musicCtrl').classList.remove('playing');
+  } else {
+    ytPlayer.playVideo();
+    musicPlaying=true;
+    document.getElementById('musicCtrl').textContent='🔊';
+    document.getElementById('musicCtrl').classList.add('playing');
+  }
+}
+
+/* ============ ENTER MAIN PAGE ============ */
+function enterMainPage(){
+  // Speak voice greeting
+  speakGreeting();
+
+  // Load YT API
+  loadYTApi();
+
+  // Exit entrance
+  const ep = document.getElementById('entrancePage');
+  ep.classList.add('exit');
+
+  setTimeout(()=>{
+    ep.style.display='none';
+    const mp = document.getElementById('mainPage');
+    mp.classList.add('show');
+    document.getElementById('musicCtrl').classList.add('show');
+    document.getElementById('musicCtrl').addEventListener('click', toggleMusic);
+
+    // Start canvas & main page
+    initMainPage();
+
+    // Start music after slight delay
+    setTimeout(playMusic, 1800);
+  }, 1200);
+}
+
+/* ============ MAIN PAGE INIT ============ */
+function initMainPage(){
+
+  /* CANVAS PARTICLES */
+  const canvas=document.getElementById('bgCanvas'),ctx=canvas.getContext('2d');
+  let W,H,parts=[];
+  function rsz(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  rsz();window.addEventListener('resize',rsz);
+  const pal=['rgba(0,212,255,','rgba(233,30,140,','rgba(26,188,156,','rgba(244,208,63,','rgba(142,68,173,'];
+  class P{
+    constructor(){this.res();}
+    res(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*1.8+.3;this.vx=(Math.random()-.5)*.3;this.vy=-(Math.random()*.4+.1);this.maxL=Math.random()*200+100;this.age=0;this.col=pal[Math.floor(Math.random()*pal.length)];}
+    upd(){this.x+=this.vx;this.y+=this.vy;this.age++;if(this.age>this.maxL||this.y<-10)this.res();}
+    drw(){const a=Math.sin((this.age/this.maxL)*Math.PI)*.7;ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=this.col+a+')';ctx.fill();}
+  }
+  for(let i=0;i<130;i++)parts.push(new P());
+  function drwConn(){for(let i=0;i<parts.length;i++){for(let j=i+1;j<parts.length;j++){const dx=parts[i].x-parts[j].x,dy=parts[i].y-parts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<85){ctx.beginPath();ctx.moveTo(parts[i].x,parts[i].y);ctx.lineTo(parts[j].x,parts[j].y);ctx.strokeStyle=`rgba(0,212,255,${(1-d/85)*.07})`;ctx.lineWidth=.5;ctx.stroke();}}}}
+  function anim(){
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H));
+    g.addColorStop(0,'rgba(7,13,26,1)');g.addColorStop(1,'rgba(4,8,15,1)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    drwConn();parts.forEach(p=>{p.upd();p.drw();});
+    requestAnimationFrame(anim);
+  }
+  anim();
+
+  /* FLOATING HEARTS */
+  const hc=document.getElementById('hearts');
+  const hch=['💛','🌸','⭐','✨','💜','🎊','💫','🌟','🎓','💙','🩵','🫶'];
+  for(let i=0;i<20;i++){const h=document.createElement('div');h.className='fh';h.textContent=hch[Math.floor(Math.random()*hch.length)];const sz=Math.random()*14+11;h.style.cssText=`--s:${sz}px;--dur:${Math.random()*10+8}s;--delay:${Math.random()*14}s;--drift:${(Math.random()-.5)*130}px;--rot:${(Math.random()-.5)*60}deg;left:${Math.random()*100}%`;hc.appendChild(h);}
+
+  /* CONFETTI */
+  const cl=document.getElementById('confettiLayer');
+  const cc=['#F4D03F','#E91E8C','#00D4FF','#1ABC9C','#E74C3C','#8E44AD','#F472B6'];
+  for(let i=0;i<35;i++){const c=document.createElement('div');c.className='cp';const isC=Math.random()>.5;c.style.cssText=`left:${Math.random()*100}%;background:${cc[Math.floor(Math.random()*cc.length)]};--dur:${Math.random()*8+6}s;--delay:${Math.random()*12}s;--rot:${Math.random()*720}deg;--drift:${(Math.random()-.5)*160}px;--br:${isC?'50%':'2px'};width:${Math.random()*6+4}px;height:${Math.random()*6+4}px`;cl.appendChild(c);}
+
+  /* SCROLL REVEAL */
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+  document.querySelectorAll('.mc,.invite-wrap').forEach(el=>obs.observe(el));
+
+  /* COUNTDOWN */
+  const targetDate = new Date("2026-03-29T09:00:00+05:30").getTime();
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    const el = document.getElementById("cdbadge");
+    if(!el) return;
+    if (distance <= 0) { el.innerHTML = "The Day Has Arrived 🎉"; return; }
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+    el.innerHTML = days + " Days " + hours + " Hrs " + minutes + " Min " + seconds + " Sec";
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* TYPEWRITER */
+  const phrases=['Mee Kosam Mana Chivari Veda...','Meeru Maaku Family Laantivaallu!','Aa Memories Marchipoleemu!','MCA 1st Year Meeru Miss Avutaamu! 💛'];
+  let pi=0,ci=0,del=false;
+  const tel=document.getElementById('typedText');
+  function type(){
+    const cur=phrases[pi];
+    if(!del){tel.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(type,2400);return;}}
+    else{tel.textContent=cur.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;}}
+    setTimeout(type,del?38:72);
+  }
+  setTimeout(type,800);
+}
 </script>
 </body>
 </html>
